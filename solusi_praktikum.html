@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Tayang Festival</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px;
+      background-color: #ffffff;
+      color: #222222;
+    }
+    h1 {
+      color: #2F3C7E;
+    }
+    .kartu {
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 2px solid #2F3C7E;
+      border-radius: 8px;
+    }
+    .kartu:hover {
+      border-color: #F96167;
+    }
+    #jumlahPeserta {
+      font-size: 32px;
+      font-weight: bold;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      background-color: #F96167;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #d94a50;
+    }
+    input {
+      padding: 8px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jadwal Tayang Festival</h1>
+  <p>Festival Film Kampus 2026</p>
+
+  <section class="kartu">
+    <h2>Pemutaran Malam</h2>
+    <p>Peserta terdaftar: <span id="jumlahPeserta">0</span> dari 10 kursi</p>
+    <button id="btnTambah">Tambah Peserta</button>
+    <button id="btnReset">Reset</button>
+    <p id="pesanKuota"></p>
+  </section>
+
+  <section class="kartu">
+    <h2>Sapa Peserta</h2>
+    <input type="text" id="inputNama" placeholder="Tulis nama kalian">
+    <button id="btnSapa">Sapa</button>
+    <p id="pesanSapa"></p>
+  </section>
+
+  <script>
+    const jumlah = document.getElementById("jumlahPeserta");
+    const pesanKuota = document.getElementById("pesanKuota");
+    const KUOTA = 10;
+
+    document.getElementById("btnTambah").addEventListener("click", function () {
+      let sekarang = Number(jumlah.textContent);
+      if (sekarang >= KUOTA) {
+        pesanKuota.textContent = "Kuota penuh!";
+      } else {
+        jumlah.textContent = sekarang + 1;
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", function () {
+      jumlah.textContent = 0;
+      pesanKuota.textContent = "";
+    });
+
+    document.getElementById("btnSapa").addEventListener("click", function () {
+      const nama = document.getElementById("inputNama").value.trim();
+      document.getElementById("pesanSapa").textContent = "Halo, " + nama + "!";
+    });
+  </script>
+</body>
+</html>
